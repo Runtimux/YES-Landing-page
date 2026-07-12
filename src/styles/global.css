@@ -2248,12 +2248,27 @@ html.faq-js .faq-item.is-open .faq-answer-inner {
 }
 
 .browser-shot {
-	display: block;
 	width: 100%;
 	max-width: 100%;
 	height: 100%;
 	object-fit: contain;
 	object-position: top center;
+}
+
+.browser-shot--light {
+	display: block;
+}
+
+.browser-shot--dark {
+	display: none;
+}
+
+html.dark .browser-shot--light {
+	display: none;
+}
+
+html.dark .browser-shot--dark {
+	display: block;
 }
 
 .browser-bar {

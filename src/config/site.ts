@@ -7,6 +7,8 @@ export const siteConfig = {
 	domain: 'youreasyschool.com',
 	logoLight: '/logo-transparent.png',
 	logoDark: '/logo-dark-transparent.png',
+	dashboardLight: '/images/dashboard-light.png',
+	dashboardDark: '/images/dashboard-dark.png',
 	appUrl: appBase,
 	loginUrl: `${appBase}/admin/login`,
 	contactEmail: 'hello@youreasyschool.com',

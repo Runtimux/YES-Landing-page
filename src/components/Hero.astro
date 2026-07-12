@@ -92,11 +92,19 @@ const badges = ['Built for Indian schools', 'Cloud-based', 'Role-based access', 
 						</div>
 						<div class="browser-media">
 							<img
-								src="/images/dashboard.png"
+								src={siteConfig.dashboardLight}
 								alt={`${siteConfig.name} admin dashboard showing fee collection trends and class-wise charts`}
-								class="browser-shot"
+								class="browser-shot browser-shot--light"
 								loading="eager"
 								fetchpriority="high"
+								decoding="async"
+							/>
+							<img
+								src={siteConfig.dashboardDark}
+								alt=""
+								aria-hidden="true"
+								class="browser-shot browser-shot--dark"
+								loading="eager"
 								decoding="async"
 							/>
 						</div>

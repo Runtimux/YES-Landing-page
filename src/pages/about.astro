@@ -2,12 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
-import AboutPageHero from '../components/AboutPageHero';
+import PageHero from '../components/PageHero.astro';
 import CTABanner from '../components/CTABanner.astro';
 import AboutStory from '../components/AboutStory';
 import { siteConfig } from '../config/site';
-
-const heroModules = ['Admissions', 'Fees', 'Attendance', 'Exams', 'Transport', 'HR', 'Parent app'];
 
 const values = [
 	{
@@ -41,120 +39,65 @@ const stats = [
 	description={`Learn about ${siteConfig.company}, the team building ${siteConfig.name} — an all-in-one school ERP and parent portal for Indian K–12 schools.`}
 >
 	<Navbar />
-	<main class="about-page">
-		<div class="about-hero-wrap">
-			<AboutPageHero
-				client:load
-				label="About Us"
-				title="We make running a school simpler"
-				description={`${siteConfig.company} builds ${siteConfig.name} — one connected platform that replaces the registers, spreadsheets, and disconnected apps schools juggle every day.`}
-				productName={siteConfig.name}
-				company={siteConfig.company}
-			/>
-
-			<div class="about-hero-visual" aria-hidden="true">
-				<div class="about-hero-visual__modules">
-					{
-						heroModules.map((mod) => (
-							<span class="about-hero-module">{mod}</span>
-						))
-					}
-				</div>
-
-				<div class="about-hero-visual__dashboard hero-dashboard mx-auto w-full max-w-3xl sm:max-w-4xl">
-					<div class="hero-dashboard__stage">
-						<div class="hero-dashboard__scale about-hero-dashboard-scale">
-							<div class="browser-frame">
-								<div class="browser-bar">
-									<div class="browser-dot shrink-0"></div>
-									<div class="browser-dot shrink-0"></div>
-									<div class="browser-dot shrink-0"></div>
-									<div class="browser-url ml-2 min-w-0 flex-1 rounded-md bg-white px-2 py-1 text-black/30 dark:bg-gray-800 dark:text-gray-500 sm:ml-3 sm:flex-none sm:px-3">
-										app.{siteConfig.domain}/admin
-									</div>
-								</div>
-								<div class="browser-media">
-									<img
-										src="/images/dashboard.png"
-										alt=""
-										class="browser-shot"
-										loading="eager"
-										decoding="async"
-									/>
-								</div>
-							</div>
-						</div>
-					</div>
-
-					<div class="about-hero-float about-hero-float--fees">
-						<span class="about-hero-float__dot"></span>
-						<span>Fees collected today</span>
-						<strong>₹1,24,500</strong>
-					</div>
-					<div class="about-hero-float about-hero-float--attendance">
-						<span class="about-hero-float__dot about-hero-float__dot--emerald"></span>
-						<span>Attendance marked</span>
-						<strong>98.2%</strong>
-					</div>
-				</div>
-
-				<p class="about-hero-scroll">
-					<span class="about-hero-scroll__line"></span>
-					Scroll to read our story
-				</p>
-			</div>
-		</div>
+	<main>
+		<PageHero
+			label="About Us"
+			title="We make running a school simpler"
+			description={`${siteConfig.company} builds ${siteConfig.name} — one connected platform that replaces the registers, spreadsheets, and disconnected apps schools juggle every day.`}
+		/>
 
 		<AboutStory client:load productName={siteConfig.name} company={siteConfig.company} />
 
-		<section class="about-below bg-soft">
+		<section class="section-pad bg-soft">
 			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-				<div class="reveal mb-8 sm:mb-10">
-					<p data-reveal="clip" class="mb-3 font-mono text-[11px] tracking-[0.2em] text-brand uppercase">
+				<div class="reveal mb-10 sm:mb-12">
+					<p data-reveal="clip" class="mb-4 font-mono text-[11px] tracking-[0.2em] text-brand uppercase">
 						What we believe
 					</p>
-					<h2 data-reveal="rise" class="text-2xl font-bold tracking-tight text-black dark:text-gray-100 sm:text-3xl">
+					<h2 data-reveal="rise" class="text-3xl font-bold tracking-tight text-black dark:text-gray-100 sm:text-4xl">
 						Principles that guide us
 					</h2>
 				</div>
 
-				<div class="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-9 lg:gap-x-12" data-stagger="values">
+				<div class="grid gap-8 sm:grid-cols-2 sm:gap-x-10 sm:gap-y-10 lg:gap-x-12" data-stagger="values">
 					{
 						values.map((v, i) => (
-							<article class="group border-t border-black/8 pt-6 dark:border-white/10 sm:pt-7">
+							<article class="group border-t border-black/8 pt-7 dark:border-white/10">
 								<p class="mb-2 font-mono text-xs tracking-widest text-black/25 dark:text-white/25">
 									0{i + 1}
 								</p>
 								<h3 class="text-xl font-bold tracking-tight text-black transition-colors group-hover:text-brand dark:text-gray-100 sm:text-2xl">
 									{v.title}
 								</h3>
-								<p class="text-body mt-2.5 text-sm leading-relaxed sm:text-base">{v.desc}</p>
+								<p class="text-body mt-3 text-base leading-relaxed">{v.desc}</p>
 							</article>
 						))
 					}
 				</div>
+			</div>
+		</section>
 
-				<div class="section-dark about-stats-panel mt-10 sm:mt-12">
-					<div class="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-y-6 lg:grid-cols-4" data-stagger="about-stats">
-						{
-							stats.map((s) => (
-								<div class="reveal text-center">
-									<p
-										class="text-2xl font-extrabold tracking-tight text-brand sm:text-3xl"
-										{...(s.countTo != null
-											? {
-													'data-count-to': String(s.countTo),
-													...(s.suffix ? { 'data-count-suffix': s.suffix } : {}),
-												}
-											: {})}
-									>
-										{s.value}
-									</p>
-									<p class="band-subtle mt-1.5 text-xs sm:text-sm">{s.label}</p>
-								</div>
-							))
-						}
-					</div>
+		<section class="section-dark py-16 sm:py-20">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid grid-cols-2 gap-x-8 gap-y-12 lg:grid-cols-4" data-stagger="about-stats">
+					{
+						stats.map((s) => (
+							<div class="reveal text-center">
+								<p
+									class="text-3xl font-extrabold tracking-tight text-brand sm:text-4xl"
+									{...(s.countTo != null
+										? {
+												'data-count-to': String(s.countTo),
+												...(s.suffix ? { 'data-count-suffix': s.suffix } : {}),
+											}
+										: {})}
+								>
+									{s.value}
+								</p>
+								<p class="band-subtle mt-2 text-sm">{s.label}</p>
+							</div>
+						))
+					}
 				</div>
 			</div>
 		</section>
@@ -175,228 +118,3 @@ const stats = [
 		document.addEventListener('astro:page-load', boot);
 	</script>
 </Layout>
-
-<style>
-	.about-hero-wrap {
-		position: relative;
-	}
-
-	/* Pin headline to upper area so lower viewport can show the visual */
-	.about-hero-wrap :global(section.hero-gradient > div) {
-		position: relative;
-		z-index: 2;
-		align-items: center;
-		justify-content: flex-start;
-		padding-top: clamp(4.75rem, 11vh, 6.75rem);
-	}
-
-	.about-hero-visual {
-		position: sticky;
-		top: 0;
-		z-index: 1;
-		display: flex;
-		height: 100svh;
-		margin-top: -100svh;
-		flex-direction: column;
-		align-items: center;
-		justify-content: flex-end;
-		gap: 0.65rem;
-		padding: 0 1rem max(1rem, env(safe-area-inset-bottom));
-		pointer-events: none;
-	}
-
-	.about-hero-visual__modules {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.4rem;
-		max-width: 36rem;
-	}
-
-	.about-hero-module {
-		border-radius: 9999px;
-		border: 1px solid rgba(37, 99, 235, 0.14);
-		background: rgba(255, 255, 255, 0.72);
-		padding: 0.28rem 0.65rem;
-		font-family: ui-monospace, monospace;
-		font-size: 0.62rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: rgba(0, 0, 0, 0.55);
-		backdrop-filter: blur(8px);
-		box-shadow: 0 4px 20px -8px rgba(37, 99, 235, 0.25);
-	}
-
-	:global(.dark) .about-hero-module {
-		border-color: rgba(96, 165, 250, 0.2);
-		background: rgba(15, 15, 20, 0.65);
-		color: rgba(255, 255, 255, 0.55);
-	}
-
-	.about-hero-visual__dashboard {
-		position: relative;
-		width: 100%;
-		max-width: min(100%, 42rem);
-		mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 100%);
-	}
-
-	.about-hero-dashboard-scale {
-		transform: scale(0.78);
-		transform-origin: bottom center;
-	}
-
-	@media (min-width: 640px) {
-		.about-hero-dashboard-scale {
-			transform: scale(0.84);
-		}
-
-		.about-hero-module {
-			font-size: 0.68rem;
-			padding: 0.32rem 0.75rem;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.about-hero-dashboard-scale {
-			transform: scale(0.88);
-		}
-	}
-
-	.about-hero-float {
-		position: absolute;
-		display: none;
-		align-items: center;
-		gap: 0.45rem;
-		border-radius: 0.85rem;
-		border: 1px solid rgba(0, 0, 0, 0.08);
-		background: rgba(255, 255, 255, 0.92);
-		padding: 0.45rem 0.65rem;
-		font-size: 0.68rem;
-		color: rgba(0, 0, 0, 0.5);
-		box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.18);
-		backdrop-filter: blur(10px);
-	}
-
-	:global(.dark) .about-hero-float {
-		border-color: rgba(255, 255, 255, 0.1);
-		background: rgba(20, 20, 26, 0.92);
-		color: rgba(255, 255, 255, 0.5);
-	}
-
-	.about-hero-float strong {
-		font-weight: 700;
-		color: var(--color-foreground);
-	}
-
-	.about-hero-float__dot {
-		height: 0.45rem;
-		width: 0.45rem;
-		border-radius: 9999px;
-		background: #2563eb;
-		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
-	}
-
-	.about-hero-float__dot--emerald {
-		background: #10b981;
-		box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-	}
-
-	@media (min-width: 640px) {
-		.about-hero-float {
-			display: flex;
-		}
-
-		.about-hero-float--fees {
-			top: 8%;
-			left: -2%;
-		}
-
-		.about-hero-float--attendance {
-			right: -2%;
-			bottom: 18%;
-		}
-	}
-
-	.about-hero-scroll {
-		display: flex;
-		align-items: center;
-		gap: 0.55rem;
-		font-family: ui-monospace, monospace;
-		font-size: 0.62rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: rgba(0, 0, 0, 0.35);
-	}
-
-	:global(.dark) .about-hero-scroll {
-		color: rgba(255, 255, 255, 0.35);
-	}
-
-	.about-hero-scroll__line {
-		display: block;
-		height: 1.25rem;
-		width: 1px;
-		background: linear-gradient(to bottom, transparent, rgba(37, 99, 235, 0.45));
-	}
-
-	/* Tighter scroll for hero + story */
-	.about-page > :global(section.hero-gradient) {
-		height: 88vh;
-	}
-
-	.about-page > :global(section.relative) {
-		height: 150vh;
-		margin-top: -3vh;
-	}
-
-	@media (min-width: 640px) {
-		.about-page > :global(section.hero-gradient) {
-			height: 96vh;
-		}
-
-		.about-page > :global(section.relative) {
-			height: 175vh;
-			margin-top: -4vh;
-		}
-	}
-
-	@media (min-width: 1024px) {
-		.about-page > :global(section.hero-gradient) {
-			height: 105vh;
-		}
-
-		.about-page > :global(section.relative) {
-			height: 195vh;
-			margin-top: -5vh;
-		}
-	}
-
-	.about-page > :global(section.section-pad.bg-soft) {
-		padding-top: 2.5rem;
-		padding-bottom: 1.5rem;
-	}
-
-	.about-below {
-		padding-top: 2.75rem;
-		padding-bottom: 2.75rem;
-	}
-
-	@media (min-width: 640px) {
-		.about-below {
-			padding-top: 3.25rem;
-			padding-bottom: 3.25rem;
-		}
-	}
-
-	.about-stats-panel {
-		border-radius: 1.25rem;
-		padding: 1.75rem 1.25rem;
-	}
-
-	@media (min-width: 640px) {
-		.about-stats-panel {
-			border-radius: 1.5rem;
-			padding: 2rem 1.75rem;
-		}
-	}
-</style>

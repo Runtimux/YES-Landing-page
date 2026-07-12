@@ -1,11 +1,21 @@
 import { useEffect, type RefObject } from 'react';
 import { useMotionValue, type MotionValue } from 'framer-motion';
 
-type OffsetEntry = `${'start' | 'end' | 'center'} ${number}`;
+/** Framer-style offset: "start start", "end end", or "start 0.9" (viewport fraction). */
+type OffsetEdge = 'start' | 'end' | 'center';
+type OffsetEntry = `${OffsetEdge} ${OffsetEdge | number}`;
+
+function parseViewportLine(token: string, vh: number): number {
+	if (token === 'start') return 0;
+	if (token === 'end') return vh;
+	if (token === 'center') return vh * 0.5;
+	const n = parseFloat(token);
+	return Number.isFinite(n) ? vh * n : 0;
+}
 
 function measureOffset(entry: OffsetEntry, rect: DOMRect, vh: number) {
-	const [edge, fraction] = entry.split(' ') as ['start' | 'end' | 'center', string];
-	const line = vh * parseFloat(fraction);
+	const [edge, viewToken] = entry.split(' ') as [OffsetEdge, string];
+	const line = parseViewportLine(viewToken, vh);
 
 	if (edge === 'start') return rect.top - line;
 	if (edge === 'end') return rect.bottom - line;
@@ -28,26 +38,37 @@ export function useLenisScrollProgress(
 			const vh = window.innerHeight || document.documentElement.clientHeight;
 			const a = measureOffset(offset[0], rect, vh);
 			const b = measureOffset(offset[1], rect, vh);
-			const t = b === a ? 0 : (0 - a) / (b - a);
+			if (!Number.isFinite(a) || !Number.isFinite(b) || b === a) {
+				progress.set(0);
+				return;
+			}
+			const t = (0 - a) / (b - a);
 			progress.set(Math.min(1, Math.max(0, t)));
 		};
 
 		compute();
 
 		let unregister: (() => void) | undefined;
+		let raf = 0;
+
+		const onScroll = () => {
+			cancelAnimationFrame(raf);
+			raf = requestAnimationFrame(compute);
+		};
 
 		import('@/scripts/scroll-animations').then(({ registerScrollProgressCallback }) => {
 			unregister = registerScrollProgressCallback(compute);
 			compute();
 		});
 
-		window.addEventListener('scroll', compute, { passive: true });
-		window.addEventListener('resize', compute, { passive: true });
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
 
 		return () => {
 			unregister?.();
-			window.removeEventListener('scroll', compute);
-			window.removeEventListener('resize', compute);
+			cancelAnimationFrame(raf);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
 		};
 	}, [targetRef, offset[0], offset[1], progress]);
 

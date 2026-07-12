@@ -78,7 +78,6 @@ function ScrollyTextBlock({
 	progress,
 	start,
 	end,
-	isFirst,
 }: {
 	chapter: string;
 	eyebrow: string;
@@ -88,33 +87,53 @@ function ScrollyTextBlock({
 	progress: MotionValue<number>;
 	start: number;
 	end: number;
-	isFirst?: boolean;
 }) {
 	const opacity = segmentOpacity(progress, start, end);
 	const y = useTransform(progress, (v) => {
-		if (v < start || v > end) return 16;
-		const fade = 0.05;
-		if (v < start + fade) return 16 * (1 - (v - start) / fade);
-		if (v > end - fade) return -12 * ((v - (end - fade)) / fade);
+		if (v < start || v > end) return 20;
+		const fade = 0.06;
+		if (v < start + fade) return 20 * (1 - (v - start) / fade);
+		if (v > end - fade) return -14 * ((v - (end - fade)) / fade);
 		return 0;
 	});
 
-	const assembleEnd = start + (end - start) * 0.45;
+	const assembleEnd = start + (end - start) * 0.5;
 	const localProgress = useTransform(progress, (v) => {
-		if (isFirst && v <= start) return 1;
 		if (v < start) return 0;
 		if (v >= assembleEnd) return 1;
 		return (v - start) / (assembleEnd - start);
 	});
 
-	const bodyOpacity = useTransform(progress, (v) => {
+	const eyebrowOpacity = useTransform(progress, (v) => {
 		if (v < start || v > end) return 0;
-		const bodyStart = start + 0.04;
-		const bodyEnd = start + 0.14;
-		if (v <= bodyStart) return isFirst ? 1 : 0;
+		const b = start + 0.06;
+		if (v <= start) return 0;
+		if (v >= b) return 1;
+		return (v - start) / (b - start);
+	});
+	const eyebrowBlur = useTransform(progress, (v) => {
+		if (v < start) return 10;
+		const b = start + 0.06;
+		if (v >= b) return 0;
+		return 10 * (1 - (v - start) / (b - start));
+	});
+	const eyebrowFilter = useTransform(eyebrowBlur, (b) => `blur(${b}px)`);
+	const eyebrowY = useTransform(progress, [start, start + 0.06], [12, 0]);
+
+	const bodyStart = start + (end - start) * 0.28;
+	const bodyEnd = start + (end - start) * 0.55;
+	const bodyOpacity = useTransform(progress, (v) => {
+		if (v < bodyStart || v > end) return 0;
 		if (v >= bodyEnd) return 1;
 		return (v - bodyStart) / (bodyEnd - bodyStart);
 	});
+	const bodyBlur = useTransform(progress, (v) => {
+		if (v < bodyStart) return 12;
+		if (v >= bodyEnd) return 0;
+		return 12 * (1 - (v - bodyStart) / (bodyEnd - bodyStart));
+	});
+	const bodyFilter = useTransform(bodyBlur, (b) => `blur(${b}px)`);
+	const bodyY = useTransform(progress, [bodyStart, bodyEnd], [18, 0]);
 
 	const pointerEvents = useTransform(opacity, (o) => (o > 0.05 ? 'auto' : 'none'));
 
@@ -122,12 +141,14 @@ function ScrollyTextBlock({
 		<motion.div
 			style={{ opacity, y, pointerEvents }}
 			className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center sm:px-6"
-			aria-hidden={false}
 		>
 			<div className="max-w-3xl">
-				<p className="mb-5 font-mono text-[11px] tracking-[0.22em] text-brand uppercase">
+				<motion.p
+					style={{ opacity: eyebrowOpacity, y: eyebrowY, filter: eyebrowFilter }}
+					className="mb-5 font-mono text-[11px] tracking-[0.22em] text-brand uppercase will-change-[transform,opacity,filter]"
+				>
 					<span className="mr-2 opacity-40">{chapter}</span> {eyebrow}
-				</p>
+				</motion.p>
 				<ParallaxStoryTitle
 					words={titleWords}
 					accentIndices={accentIndices}
@@ -135,8 +156,8 @@ function ScrollyTextBlock({
 				/>
 				{bodyLines.length > 0 && (
 					<motion.div
-						style={{ opacity: bodyOpacity }}
-						className="text-body mx-auto mt-6 max-w-2xl space-y-3 text-base leading-relaxed sm:text-lg"
+						style={{ opacity: bodyOpacity, y: bodyY, filter: bodyFilter }}
+						className="text-body mx-auto mt-6 max-w-2xl space-y-3 text-base leading-relaxed will-change-[transform,opacity,filter] sm:text-lg"
 					>
 						{bodyLines.map((line, i) => (
 							<p key={i}>{line}</p>
@@ -169,7 +190,7 @@ function StaticStoryBeat({
 			<h2 className="text-[clamp(1.75rem,5vw,2.75rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-black dark:text-gray-100">
 				{titleWords.map((word, i) => (
 					<span
-						key={word}
+						key={`${word}-${i}`}
 						className={
 							accentIndices.includes(i)
 								? 'mr-[0.28em] bg-gradient-to-r from-brand via-violet to-rose bg-clip-text text-transparent'
@@ -241,7 +262,7 @@ export default function AboutStory({ productName, company }: AboutStoryProps) {
 					/>
 				</div>
 
-				{beats.map((beat, index) => (
+				{beats.map((beat) => (
 					<ScrollyTextBlock
 						key={beat.chapter}
 						chapter={beat.chapter}
@@ -252,7 +273,6 @@ export default function AboutStory({ productName, company }: AboutStoryProps) {
 						progress={scrollYProgress}
 						start={beat.start}
 						end={beat.end}
-						isFirst={index === 0}
 					/>
 				))}
 			</div>
