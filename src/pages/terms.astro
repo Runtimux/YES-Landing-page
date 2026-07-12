@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import { siteConfig } from '../config/site';
+---
+
+<Layout
+	title={`Terms of Service — ${siteConfig.name}`}
+	description={`Terms of Service for ${siteConfig.name} by ${siteConfig.company}.`}
+>
+	<Navbar />
+	<main>
+		<PageHero
+			label="Legal"
+			title="Terms of Service"
+			description={`The terms that govern your use of ${siteConfig.name} and its portals.`}
+		/>
+
+		<section class="pb-24">
+			<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+				<div class="mb-10 flex flex-wrap items-center justify-center gap-2">
+					<a
+						href="/privacy"
+						class="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-medium text-black/60 transition-colors hover:border-black/20 hover:text-black dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:text-gray-100"
+						>Privacy Policy</a
+					>
+					<a
+						href="/terms"
+						aria-current="page"
+						class="rounded-full bg-black px-4 py-2 text-sm font-semibold text-white"
+						>Terms of Service</a
+					>
+				</div>
+
+				<p class="mb-10 text-center text-sm text-black/40 dark:text-gray-500">Last updated: June 2026</p>
+
+				<div class="prose-post">
+					<p>
+						These Terms of Service govern your use of {siteConfig.name},
+						provided by {siteConfig.company}. By using our services, you agree to these terms.
+					</p>
+
+					<h2>Service Description</h2>
+					<p>
+						{siteConfig.name} is a cloud-based school management platform including an admin ERP and portals
+						for teachers, students, and parents. Features include fee management, attendance,
+						academics, examinations, communication, and operational modules.
+					</p>
+
+					<h2>Account Responsibilities</h2>
+					<p>
+						School administrators are responsible for managing user accounts, portal credentials,
+						and ensuring appropriate role-based access within their institution.
+					</p>
+
+					<h2>Data Ownership</h2>
+					<p>
+						Your school retains ownership of all data entered into the system. We process this data
+						solely to provide the contracted services.
+					</p>
+
+					<h2>Availability</h2>
+					<p>
+						We strive to maintain high availability of the platform. Scheduled maintenance will be
+						communicated in advance where possible.
+					</p>
+
+					<h2>Contact</h2>
+					<p>
+						For questions about these terms, contact{' '}
+						<a href={`mailto:${siteConfig.contactEmail}`} class="text-brand hover:underline"
+							>{siteConfig.contactEmail}</a
+						>.
+					</p>
+				</div>
+
+				<p class="mt-12 border-t border-black/8 pt-6 text-sm text-black/35 italic dark:border-gray-800 dark:text-gray-500">
+					This is a placeholder terms document. Please review with legal counsel before production
+					use.
+				</p>
+			</div>
+		</section>
+	</main>
+	<Footer />
+</Layout>

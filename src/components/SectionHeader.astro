@@ -1,0 +1,43 @@
+---
+interface Props {
+	label?: string;
+	title: string;
+	description?: string;
+	align?: 'center' | 'left';
+	dark?: boolean;
+}
+
+const { label, title, description, align = 'center', dark = false } = Astro.props;
+const alignClass = align === 'center' ? 'text-center mx-auto' : 'text-left';
+---
+
+<div class={`max-w-2xl ${alignClass}`} data-stagger="header" data-parallax="0.03">
+	{
+		label && (
+			<p
+				data-reveal="clip"
+				class={`mb-4 font-mono text-[10px] tracking-[0.18em] uppercase ${dark ? 'band-label' : 'text-brand'}`}
+			>
+				{label}
+			</p>
+		)
+	}
+	<h2
+		data-reveal="rise"
+		data-animate-delay="0.15"
+		class={`text-[clamp(1.875rem,4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.02em] ${dark ? 'band-title' : 'text-black dark:text-gray-100'}`}
+	>
+		{title}
+	</h2>
+	{
+		description && (
+			<p
+				data-reveal="rise"
+				data-animate-delay="0.5"
+				class={`mt-4 text-base leading-relaxed sm:text-lg ${dark ? 'band-muted' : 'text-body'}`}
+			>
+				{description}
+			</p>
+		)
+	}
+</div>

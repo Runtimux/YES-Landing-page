@@ -1,0 +1,68 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+const personas = [
+	{
+		role: 'School Admin',
+		tag: 'Full control',
+		color: '#2563eb',
+		benefits: ['Fees, admissions & staff management', 'Real-time dashboards & P&L', 'Bulk import & portal provisioning', 'Audit logs & RBAC permissions'],
+	},
+	{
+		role: 'Teacher',
+		tag: 'Daily ops',
+		color: '#7c3aed',
+		benefits: ['Mark attendance in under a minute', 'Post homework & review submissions', 'Enter marks for assigned subjects', 'Recommend student leave'],
+	},
+	{
+		role: 'Parent',
+		tag: 'Stay connected',
+		color: '#f59e0b',
+		benefits: ['Fee dues & payment history', 'Daily attendance tracking', 'Apply for leave online', 'Switch between multiple children'],
+	},
+	{
+		role: 'Student',
+		tag: 'Self-service',
+		color: '#10b981',
+		benefits: ['View & submit homework', 'Check results & report cards', 'Access timetable & syllabus', 'Read notices & events'],
+	},
+];
+---
+
+<section id="personas" class="section-pad">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<SectionHeader
+			label="For Everyone"
+			title="Built for every role in your school"
+			description="Each persona gets a tailored experience — no clutter, no confusion."
+		/>
+
+		<div class="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" data-stagger="personas">
+			{
+				personas.map((persona, i) => (
+					<div class="group card p-5 sm:p-6" style={`--stagger-i: ${i}; --accent: ${persona.color}`}>
+						<span class="text-[10px] font-bold tracking-widest uppercase" style={`color: ${persona.color}`}>{persona.tag}</span>
+						<h3 class="mt-2 text-lg font-bold text-black dark:text-gray-100">{persona.role}</h3>
+						<ul class="mt-4 space-y-2.5">
+							{persona.benefits.map((b) => (
+								<li class="flex items-start gap-2 text-sm text-black/55 dark:text-gray-400">
+									<svg
+										class="mt-0.5 h-3.5 w-3.5 shrink-0"
+										style={`color: ${persona.color}`}
+										fill="none"
+										stroke="currentColor"
+										viewBox="0 0 24 24"
+									>
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+									</svg>
+									{b}
+								</li>
+							))}
+						</ul>
+						<div class="mt-5 h-1 w-0 rounded-full transition-all duration-500 group-hover:w-full" style={`background: ${persona.color}`}></div>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

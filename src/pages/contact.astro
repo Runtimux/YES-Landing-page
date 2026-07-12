@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import Contact from '../components/Contact.astro';
+import { siteConfig } from '../config/site';
+---
+
+<Layout
+	title={`Contact — Request a Demo | ${siteConfig.name}`}
+	description={`Get in touch with the ${siteConfig.name} team. Request a personalised demo, ask about pricing, or talk to us about onboarding your school.`}
+>
+	<Navbar />
+	<main>
+		<PageHero
+			compact
+			label="Contact"
+			title={"Let's get your school online"}
+			description={"Questions about plans, modules, or a demo? Send us a message and we'll set up a walkthrough tailored to your school."}
+		/>
+
+		<Contact tight />
+	</main>
+	<Footer />
+</Layout>

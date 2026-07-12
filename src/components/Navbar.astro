@@ -1,0 +1,19 @@
+---
+import { SiteHeader } from './ui/site-header';
+---
+
+<SiteHeader client:load transition:persist="site-header" />
+
+<style is:global>
+	#site-header.scrolled #site-header-bar {
+		border-color: rgba(0, 0, 0, 0.08);
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.1);
+	}
+
+	.dark #site-header.scrolled #site-header-bar {
+		border-color: rgba(255, 255, 255, 0.1);
+		background: rgba(24, 24, 27, 0.94);
+		box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.45);
+	}
+</style>

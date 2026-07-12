@@ -1,0 +1,153 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+const features = [
+	{
+		tag: 'Finance',
+		title: 'Fee & Finance',
+		summary: 'Session-wise fee structures, daily collection, instant receipts, defaulter tracking, and full P&L visibility.',
+		color: '#2563eb',
+		points: ['Online payments', 'Instant receipts', 'Defaulter tracking', 'P&L reports'],
+		stat: { value: '₹1.2L', label: 'collected today' },
+		icon: 'M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+	},
+	{
+		tag: 'Students',
+		title: 'Student Lifecycle',
+		summary: 'From enquiry to enrolled — admissions pipeline, promotion, leave workflows, custom fields, and bulk CSV import.',
+		color: '#7c3aed',
+		points: ['Admissions pipeline', 'Bulk CSV import', 'Session promotion', 'Custom fields'],
+		stat: { value: '842', label: 'active students' },
+		icon: 'M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z',
+	},
+	{
+		tag: 'Academics',
+		title: 'Daily Operations',
+		summary: 'Timetables, attendance, homework, syllabus tracking, and QR-based gate pass scanning in one flow.',
+		color: '#10b981',
+		points: ['Timetable builder', 'QR attendance', 'Homework flow', 'Syllabus tracking'],
+		stat: { value: '96.2%', label: 'attendance today' },
+		icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01',
+	},
+	{
+		tag: 'Exams',
+		title: 'Exams & Results',
+		summary: 'Exam schedules, marks entry, PDF report cards, admit cards, and result publishing visible to parents instantly.',
+		color: '#f59e0b',
+		points: ['Marks entry', 'PDF report cards', 'Admit cards', 'Portal results'],
+		stat: { value: 'PDF', label: 'auto report cards' },
+		icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z',
+	},
+	{
+		tag: 'Communication',
+		title: 'Parent Communication',
+		summary: 'Notice board, calendar, WhatsApp/SMS bulk send, and automated fee reminders keep families informed.',
+		color: '#f43f5e',
+		points: ['WhatsApp & SMS', 'Notice board', 'Event calendar', 'Fee reminders'],
+		stat: { value: '24/7', label: 'parent updates' },
+		icon: 'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',
+	},
+	{
+		tag: 'Operations',
+		title: 'Transport, HR & Hostel',
+		summary: 'Bus routes and vehicles, hostel rooms, staff directory, attendance, leave, payroll, and role-based access.',
+		color: '#0891b2',
+		points: ['Bus routes', 'Hostel rooms', 'Staff payroll', 'Role-based access'],
+		stat: { value: '40+', label: 'modules in one' },
+		icon: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4',
+	},
+];
+---
+
+<section id="features" class="section-pad bg-soft">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<SectionHeader
+			label="ERP Modules"
+			title="Explore our key features"
+			description="Everything your school needs — from admission to graduation. Modules rotate automatically — tap any to explore."
+		/>
+
+		<div class="feature-explorer reveal mt-10 sm:mt-14" id="feature-explorer">
+			<!-- Module list -->
+			<div class="feature-tablist" role="tablist" aria-label="Feature modules">
+				{
+					features.map((f, i) => (
+						<button
+							type="button"
+							class={`feature-tab ${i === 0 ? 'is-active' : ''}`}
+							data-feature-tab={i}
+							style={`--accent: ${f.color}`}
+							role="tab"
+							aria-selected={i === 0 ? 'true' : 'false'}
+						>
+							<span class="feature-tab-icon">
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d={f.icon} />
+								</svg>
+							</span>
+							<span class="feature-tab-text">
+								<span class="feature-tab-title">{f.title}</span>
+								<span class="feature-tab-tag">{f.tag}</span>
+							</span>
+							<svg class="feature-tab-arrow h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+							</svg>
+							<span class="feature-tab-progress" aria-hidden="true" />
+						</button>
+					))
+				}
+			</div>
+
+			<!-- Stage -->
+			<div class="feature-stage" id="feature-stage">
+				{
+					features.map((f, i) => (
+						<div
+							class={`feature-panel ${i === 0 ? 'is-active' : ''}`}
+							data-feature-panel={i}
+							style={`--accent: ${f.color}`}
+							role="tabpanel"
+							aria-hidden={i !== 0 ? 'true' : 'false'}
+						>
+							<div class="feature-panel-glow" aria-hidden="true" />
+							<div class="feature-panel-spotlight" aria-hidden="true" />
+							<div class="feature-panel-inner">
+								<div class="feature-panel-head">
+									<div class="feature-panel-icon">
+										<svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={f.icon} />
+										</svg>
+									</div>
+									<div class="feature-panel-stat">
+										<span class="feature-panel-stat-value">{f.stat.value}</span>
+										<span class="feature-panel-stat-label">{f.stat.label}</span>
+									</div>
+								</div>
+								<span class="feature-panel-tag">{f.tag}</span>
+								<h3 class="feature-panel-title">{f.title}</h3>
+								<p class="feature-panel-desc">{f.summary}</p>
+								<ul class="feature-panel-points">
+									{f.points.map((p) => (
+										<li>
+											<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+											</svg>
+											{p}
+										</li>
+									))}
+								</ul>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	import { initFeatureExplorer } from '../scripts/feature-explorer';
+
+	initFeatureExplorer();
+	document.addEventListener('astro:page-load', initFeatureExplorer);
+</script>

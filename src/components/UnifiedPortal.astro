@@ -1,0 +1,109 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+const roles = [
+	{
+		name: 'School Admin',
+		desc: 'Full ERP — fees, admissions, staff, reports',
+		color: '#3b82f6',
+		icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+	},
+	{
+		name: 'Teacher',
+		desc: 'Attendance, homework, marks — assigned classes only',
+		color: '#a855f7',
+		icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+	},
+	{
+		name: 'Student',
+		desc: 'Homework, results, timetable, notices',
+		color: '#34d399',
+		icon: 'M12 14l9-5-9-5-9 5 9 5z',
+	},
+	{
+		name: 'Parent',
+		desc: 'Fee dues, attendance, leave, child switcher',
+		color: '#fbbf24',
+		icon: 'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z',
+	},
+];
+
+const extras = [
+	{ title: 'Bulk provisioning', desc: 'Create accounts for entire classes, reset passwords, export credentials CSV.' },
+	{ title: 'Child switcher', desc: 'Parents with multiple children switch profiles without logging out.' },
+	{ title: 'Scoped access', desc: 'Teachers see only their assigned classes and sections.' },
+];
+---
+
+<section id="unified-portal" class="section-dark section-pad relative overflow-hidden">
+	<div data-parallax="0.12" data-parallax-x="-0.04" class="pointer-events-none absolute -top-24 -left-24 h-[420px] w-[420px] rounded-full bg-brand/8 blur-[120px] dark:bg-brand/20"></div>
+	<div data-parallax="-0.1" data-parallax-x="0.04" class="pointer-events-none absolute -right-24 -bottom-24 h-[420px] w-[420px] rounded-full bg-[#a855f7]/8 blur-[120px] dark:bg-[#a855f7]/20"></div>
+
+	<div class="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<SectionHeader
+			label="Key Differentiator"
+			title="One login page. Four portals."
+			description="Admin, teachers, students, and parents sign in from the same URL — each role sees only what they need."
+			dark
+		/>
+
+			<div class="reveal mt-10 sm:mt-16">
+			<!-- Center login hub -->
+			<div class="relative z-10 mx-auto w-full max-w-md">
+				<div class="band-card relative px-5 py-6 text-center backdrop-blur-sm sm:rounded-3xl sm:px-10 sm:py-8">
+					<div class="relative mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand">
+						<svg class="h-7 w-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								stroke-width="2"
+								d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+							></path>
+						</svg>
+						<div class="pulse-ring absolute inset-0 rounded-2xl"></div>
+					</div>
+					<p class="band-title text-lg font-bold">Unified Login</p>
+					<p class="mt-1 font-mono text-sm text-brand">/admin/login</p>
+					<p class="band-subtle mt-3 text-[11px] leading-relaxed sm:text-xs">
+						<span class="font-mono band-muted">662@yss.demo</span>
+						<span class="hidden sm:inline"> · student &nbsp;·&nbsp; </span>
+						<span class="sm:hidden"><br />student · </span>
+						<span class="font-mono band-muted">662.p@yss.demo</span>
+						<span> · parent</span>
+					</p>
+				</div>
+			</div>
+
+			<!-- Role cards -->
+			<div class="mt-8 grid grid-cols-2 gap-2 sm:mt-10 sm:gap-3 md:grid-cols-4 sm:gap-4" data-stagger="roles">
+				{
+					roles.map((role) => (
+						<div class="role-card-dark group">
+							<div
+								class="mx-auto flex h-12 w-12 items-center justify-center rounded-xl"
+								style={`background: color-mix(in srgb, ${role.color} 18%, transparent); color: ${role.color}`}
+							>
+								<svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d={role.icon} />
+								</svg>
+							</div>
+							<p class="band-title mt-3 text-sm font-bold">{role.name}</p>
+							<p class="band-subtle mt-1 text-xs leading-relaxed">{role.desc}</p>
+						</div>
+					))
+				}
+			</div>
+		</div>
+
+		<div class="mt-8 grid gap-4 sm:grid-cols-3" data-stagger="extras">
+			{
+				extras.map((item) => (
+					<div class="info-tile-dark">
+						<p class="band-title text-sm font-semibold">{item.title}</p>
+						<p class="band-subtle mt-1 text-sm leading-relaxed">{item.desc}</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

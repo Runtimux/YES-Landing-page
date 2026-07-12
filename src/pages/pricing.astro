@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import CTABanner from '../components/CTABanner.astro';
+import { siteConfig } from '../config/site';
+
+const plans = [
+	{
+		name: 'Starter',
+		tagline: 'For small schools getting started',
+		price: '8,000',
+		period: '/ year',
+		accent: '#2563eb',
+		popular: false,
+		features: [
+			'Up to 300 students',
+			'4 portals — Admin, Teacher, Student, Parent',
+			'Fee collection & receipts',
+			'Attendance & timetable',
+			'Exam & report cards',
+			'Email support',
+		],
+	},
+	{
+		name: 'Growth',
+		tagline: 'Most popular for growing institutions',
+		price: '14,000',
+		period: '/ year',
+		accent: '#7c3aed',
+		popular: true,
+		features: [
+			'Up to 1,000 students',
+			'Everything in Starter',
+			'WhatsApp / SMS communication',
+			'Transport & hostel management',
+			'Staff HR & payroll',
+			'Online payment integration',
+			'Priority support',
+		],
+	},
+	{
+		name: 'Enterprise',
+		tagline: 'White-label for large & multi-campus',
+		price: '20,000',
+		period: '/ year',
+		accent: '#0891b2',
+		popular: false,
+		features: [
+			'Unlimited students',
+			'Everything in Growth',
+			'White-label branding',
+			'Custom modules & integrations',
+			'Dedicated account manager',
+			'Onboarding & data migration',
+		],
+	},
+];
+
+const faqs = [
+	{ q: 'Are these prices final?', a: 'Pricing scales with your student count and the modules you enable. The figures here are indicative starting points — contact us for an exact quote for your school.' },
+	{ q: 'Is there a setup or onboarding fee?', a: 'Onboarding, data migration, and staff training are included on the Enterprise plan and available as an add-on for other plans.' },
+	{ q: 'Can we upgrade later?', a: 'Yes. You can move up a plan anytime as your school grows — your data and configuration carry over.' },
+	{ q: 'Do you offer a free demo?', a: 'Absolutely. We set up a personalised walkthrough with your data so you can see exactly how it fits your school.' },
+];
+---
+
+<Layout
+	title={`Pricing — ${siteConfig.name}`}
+	description={`Simple, transparent pricing for ${siteConfig.name}. Flexible annual plans that scale with your student count — from small schools to multi-campus institutions.`}
+>
+	<Navbar />
+	<main>
+		<PageHero
+			label="Pricing"
+			title="Pricing that scales with your school"
+			description="Flexible annual plans — turn on modules as you grow. Indicative pricing below; contact us for an exact quote."
+		/>
+
+		<section class="section-pad bg-soft">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid items-start gap-6 lg:grid-cols-3" data-stagger="plans">
+					{
+						plans.map((plan) => (
+							<div
+								class={`pricing-card ${plan.popular ? 'pricing-card--popular' : ''}`}
+								style={`--accent: ${plan.accent}`}
+							>
+								{plan.popular && <span class="pricing-badge">Most popular</span>}
+								<h2 class="text-xl font-bold text-black dark:text-gray-100">{plan.name}</h2>
+								<p class="mt-1 text-sm text-muted">{plan.tagline}</p>
+								<div class="mt-6 flex items-baseline gap-1">
+									<span class="text-sm font-semibold text-black/50 dark:text-gray-400">₹</span>
+									<span class="text-4xl font-extrabold tracking-tight text-black dark:text-gray-100">{plan.price}</span>
+									<span class="text-sm text-black/45 dark:text-gray-400">{plan.period}</span>
+								</div>
+								<a
+									href="/contact"
+									class={plan.popular ? 'btn-primary mt-6 w-full py-3 text-sm' : 'btn-secondary mt-6 w-full py-3 text-sm'}
+								>
+									Request Demo
+								</a>
+								<ul class="mt-7 space-y-3">
+									{plan.features.map((f) => (
+										<li class="flex items-start gap-2.5 text-sm text-black/60 dark:text-gray-400">
+											<svg class="mt-0.5 h-4 w-4 shrink-0" style={`color: ${plan.accent}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+											</svg>
+											{f}
+										</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+
+				<!-- Custom / contact strip -->
+				<div class="reveal mt-6 flex flex-col items-center justify-between gap-4 rounded-3xl border border-black/8 bg-white p-8 text-center dark:border-gray-800 dark:bg-gray-900 sm:flex-row sm:text-left">
+					<div>
+						<h3 class="text-lg font-bold text-black dark:text-gray-100">Need something custom?</h3>
+						<p class="mt-1 text-sm text-muted">
+							Coaching institutes, colleges, and multi-campus groups — we&apos;ll tailor a plan and quote.
+						</p>
+					</div>
+					<a href="/contact" class="btn-primary shrink-0 px-6 py-3 text-sm">Talk to us</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Pricing FAQ -->
+		<section class="section-pad">
+			<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+				<div class="text-center" data-stagger="pricing-faq-header">
+					<h2 data-reveal="rise" class="text-3xl font-bold tracking-tight text-black dark:text-gray-100 sm:text-4xl">Pricing questions</h2>
+				</div>
+				<div class="mt-10 space-y-4" data-stagger="pricing-faq">
+					{
+						faqs.map((faq, i) => (
+							<details class="faq-item group" style={`--stagger-i: ${i}`}>
+								<summary class="faq-summary">
+									<span class="faq-q">{faq.q}</span>
+									<span class="faq-icon">
+										<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" />
+										</svg>
+									</span>
+								</summary>
+								<div class="faq-answer">
+									<div class="faq-answer-inner">{faq.a}</div>
+								</div>
+							</details>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<CTABanner />
+	</main>
+	<Footer />
+</Layout>
+
+<script>
+	import '../scripts/faq-accordion.ts';
+</script>

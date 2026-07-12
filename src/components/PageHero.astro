@@ -1,0 +1,48 @@
+---
+interface Props {
+	label?: string;
+	title: string;
+	description?: string;
+	compact?: boolean;
+}
+
+const { label, title, description, compact = false } = Astro.props;
+
+// Pre-split the title into letters (grouped by word so words never break
+// mid-line). Each letter carries a sequential index for the staggered reveal.
+let charIndex = 0;
+const titleWords = title.split(' ').map((word) =>
+	Array.from(word).map((ch) => ({ ch, i: charIndex++ }))
+);
+---
+
+<section
+	class:list={[
+		'hero-gradient relative overflow-hidden pt-28 sm:pt-36 lg:pt-40',
+		compact ? 'pb-6 sm:pb-8' : 'pb-14 sm:pb-16 lg:pb-20',
+	]}
+>
+	<div data-parallax="0.16" style="left: calc(50% - 380px)" class="pointer-events-none absolute top-0 h-[420px] w-[760px] rounded-full bg-brand/[0.07] blur-3xl"></div>
+	<div class="relative mx-auto max-w-3xl px-4 text-center sm:px-6 lg:px-8" data-stagger="page-hero">
+		{label && <p data-reveal="clip" class="mb-4 font-mono text-[11px] tracking-[0.2em] text-brand uppercase">{label}</p>}
+		<h1 class="phero-letters text-[clamp(2rem,7.5vw,3.75rem)] font-extrabold tracking-[-0.03em] text-black dark:text-gray-100">
+			{
+				titleWords.map((letters, wi) => (
+					<>
+						{wi > 0 && ' '}
+						<span class="pl-word">
+							{letters.map((l) => (
+								<span class="pl-c" style={`--c: ${l.i}`}>{l.ch}</span>
+							))}
+						</span>
+					</>
+				))
+			}
+		</h1>
+		{description && (
+			<p data-reveal="rise" data-animate-delay="0.12" class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-body">
+				{description}
+			</p>
+		)}
+	</div>
+</section>

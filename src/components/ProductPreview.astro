@@ -1,0 +1,108 @@
+---
+import SectionHeader from './SectionHeader.astro';
+
+const capabilities = [
+	{
+		title: 'Admission management',
+		desc: 'Online admission forms, bulk student upload, document verification, and promotion workflows.',
+	},
+	{
+		title: 'Student information',
+		desc: 'Complete student profiles, custom fields, documents, and academic history in one place.',
+	},
+	{
+		title: 'Attendance management',
+		desc: 'Daily attendance, QR check-in, exam attendance, and instant parent notifications.',
+	},
+	{
+		title: 'Fee management',
+		desc: 'Collection, receipts, concessions, defaulter tracking, and online payment integration.',
+	},
+	{
+		title: 'Examination management',
+		desc: 'Exam schedules, online exams, admit cards, marksheets, and result publishing end to end.',
+	},
+];
+---
+
+<section id="preview" class="section-pad bg-soft">
+	<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+		<SectionHeader
+			label="How it fits together"
+			title="Built for how schools actually work"
+			description="Your complete school management system — a powerful web dashboard for staff and a mobile app for parents and students."
+		/>
+
+		<div class="mt-10 grid items-center gap-8 sm:mt-14 lg:mt-16 lg:grid-cols-2 lg:gap-16">
+			<!-- Dashboard mockup -->
+			<div class="reveal reveal-left min-w-0 w-full">
+				<div class="dash-frame w-full max-w-full min-w-0">
+					<div class="dash-bar">
+						<span class="dash-dot" style="background:#ff5f57"></span>
+						<span class="dash-dot" style="background:#febc2e"></span>
+						<span class="dash-dot" style="background:#28c840"></span>
+						<span class="dash-url">app.youreasyschool.com/admin</span>
+					</div>
+					<div class="dash-body">
+						<aside class="dash-side">
+							<span class="dash-logo"></span>
+							<span class="dash-nav is-active"></span>
+							<span class="dash-nav"></span>
+							<span class="dash-nav"></span>
+							<span class="dash-nav"></span>
+							<span class="dash-nav"></span>
+						</aside>
+						<div class="dash-main">
+							<div class="dash-stats">
+								<div class="dash-stat">
+									<span class="dash-stat-label">Fees today</span>
+									<span class="dash-stat-value">₹1,24,500</span>
+									<span class="dash-bar-fill" style="width:78%"></span>
+								</div>
+								<div class="dash-stat">
+									<span class="dash-stat-label">Attendance</span>
+									<span class="dash-stat-value">96.2%</span>
+									<span class="dash-bar-fill" style="width:96%"></span>
+								</div>
+								<div class="dash-stat">
+									<span class="dash-stat-label">Students</span>
+									<span class="dash-stat-value">842</span>
+									<span class="dash-bar-fill" style="width:64%"></span>
+								</div>
+							</div>
+							<div class="dash-chart">
+								{[42, 60, 38, 72, 55, 84, 67].map((h) => (
+									<span class="dash-col" style={`height:${h}%`}></span>
+								))}
+							</div>
+							<div class="dash-rows">
+								<span class="dash-row"></span>
+								<span class="dash-row"></span>
+								<span class="dash-row"></span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Capability checklist -->
+			<div data-stagger="capabilities">
+				{
+					capabilities.map((cap) => (
+						<div class="flex items-start gap-4 py-3.5">
+							<span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+								<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+								</svg>
+							</span>
+							<div>
+								<h3 class="text-base font-bold text-black dark:text-gray-100">{cap.title}</h3>
+								<p class="mt-1 text-sm leading-relaxed text-muted">{cap.desc}</p>
+							</div>
+						</div>
+					))
+				}
+			</div>
+		</div>
+	</div>
+</section>
